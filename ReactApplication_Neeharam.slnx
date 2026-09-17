@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="reactapplication_neeharam.client/reactapplication_neeharam.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="ReactApplication_Neeharam.Server/ReactApplication_Neeharam.Server.csproj" />
+</Solution>

@@ -1,0 +1,455 @@
+/*
+.payment-page {
+    min-height: 100vh;
+    padding: 60px 20px;
+    background: #fffaf7;
+    color: #3d3028;
+}
+
+.payment-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.payment-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+    .payment-header h1 {
+        font-family: Georgia, serif;
+        font-size: 42px;
+        font-weight: normal;
+        margin-bottom: 10px;
+    }
+
+    .payment-header p {
+        color: #6d5b50;
+    }
+
+.payment-content {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.delivery-section,
+.order-summary {
+    background: white;
+    padding: 30px;
+    border: 1px solid rgba(61, 48, 40, 0.1);
+}
+
+    .delivery-section h2,
+    .order-summary h2 {
+        font-family: Georgia, serif;
+        font-size: 24px;
+        font-weight: normal;
+        margin-bottom: 25px;
+    }
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: #3d3028;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d8c8bd;
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+    }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #a66a3f;
+        }
+
+    .form-group textarea {
+        resize: vertical;
+    }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.payment-method-section {
+    margin-top: 30px;
+    margin-bottom: 25px;
+}
+
+    .payment-method-section h2 {
+        margin-bottom: 15px;
+    }
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    .payment-option input {
+        cursor: pointer;
+    }
+
+.place-order-button {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    background: #3d3028;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+    .place-order-button:hover {
+        background: #a66a3f;
+    }
+
+.summary-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(61, 48, 40, 0.1);
+}
+
+    .summary-item div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .summary-item strong {
+        font-size: 14px;
+    }
+
+    .summary-item span {
+        color: #777;
+        font-size: 13px;
+    }
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #d8c8bd;
+}
+
+    .summary-total span {
+        font-size: 17px;
+    }
+
+    .summary-total strong {
+        font-size: 22px;
+    }
+
+.back-to-cart {
+    margin-top: 25px;
+    border: none;
+    background: transparent;
+    color: #a66a3f;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    .back-to-cart:hover {
+        color: #3d3028;
+    }
+
+@media (max-width: 768px) {
+
+    .payment-content {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-header h1 {
+        font-size: 34px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+*/
+.payment-page {
+    min-height: 100vh;
+    padding: 60px 20px;
+    background: #fffaf7;
+    color: #6b4f4f;
+}
+
+.payment-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.payment-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+    .payment-header h1 {
+        font-family: Georgia, serif;
+        font-size: 42px;
+        font-weight: normal;
+        margin-bottom: 10px;
+        color: #704f57;
+    }
+
+    .payment-header p {
+        color: #8c7075;
+    }
+
+
+/* =========================
+   MAIN CONTENT
+   ========================= */
+
+.payment-content {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.delivery-section,
+.order-summary {
+    background: #ffffff;
+    padding: 30px;
+    border: 1px solid #eadcdf;
+    border-radius: 8px;
+}
+
+
+    /* =========================
+   SECTION HEADINGS
+   ========================= */
+
+    .delivery-section h2,
+    .order-summary h2 {
+        font-family: Georgia, serif;
+        font-size: 24px;
+        font-weight: normal;
+        margin-bottom: 25px;
+        color: #704f57;
+    }
+
+
+/* =========================
+   FORM
+   ========================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: #6b4f4f;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #dcc9ce;
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+        background: #fffdfd;
+        color: #5f4747;
+    }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #b7838a;
+            box-shadow: 0 0 0 2px rgba(183, 131, 138, 0.08);
+        }
+
+    .form-group textarea {
+        resize: vertical;
+    }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+
+/* =========================
+   PAYMENT METHOD
+   ========================= */
+
+.payment-method-section {
+    margin-top: 30px;
+    margin-bottom: 25px;
+}
+
+    .payment-method-section h2 {
+        margin-bottom: 15px;
+    }
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #6b4f4f;
+}
+
+    .payment-option input {
+        cursor: pointer;
+        accent-color: #b7838a;
+    }
+
+
+/* =========================
+   PLACE ORDER BUTTON
+   ========================= */
+
+.place-order-button {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    background: #b7838a;
+    color: #ffffff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.2s ease;
+}
+
+    .place-order-button:hover {
+        background: #9d6870;
+    }
+
+
+/* =========================
+   ORDER SUMMARY
+   ========================= */
+
+.summary-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee1e4;
+}
+
+    .summary-item div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .summary-item strong {
+        font-size: 14px;
+        color: #6b4f4f;
+    }
+
+    .summary-item span {
+        color: #9a8589;
+        font-size: 13px;
+    }
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #dcc9ce;
+}
+
+    .summary-total span {
+        font-size: 17px;
+        color: #6b4f4f;
+    }
+
+    .summary-total strong {
+        font-size: 22px;
+        color: #704f57;
+    }
+
+
+/* =========================
+   BACK TO CART
+   ========================= */
+
+.back-to-cart {
+    margin-top: 25px;
+    border: none;
+    background: transparent;
+    color: #b7838a;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+}
+
+    .back-to-cart:hover {
+        color: #9d6870;
+    }
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .payment-page {
+        padding: 40px 15px;
+    }
+
+    .payment-content {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-header h1 {
+        font-size: 34px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .delivery-section,
+    .order-summary {
+        padding: 22px;
+    }
+}

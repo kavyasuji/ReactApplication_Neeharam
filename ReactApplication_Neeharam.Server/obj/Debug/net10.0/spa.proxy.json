@@ -1,0 +1,10 @@
+{
+"SpaProxyServer": {
+"ServerUrl": "https://localhost:64347",
+"RedirectUrl": "",
+"LaunchCommand": "npm run dev",
+"WorkingDirectory": "C:\\Users\\kavya\\source\\repos\\ReactApplication_Neeharam\\ReactApplication_Neeharam.Server\\..\\reactapplication_neeharam.client",
+"MaxTimeoutInSeconds": "120",
+"KeepRunning": "false"
+}
+}
