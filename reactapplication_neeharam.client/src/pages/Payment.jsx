@@ -14,6 +14,7 @@ function Payment() {
 
     const [customer, setCustomer] = useState({
         name: "",
+        email: "",
         phone: "",
         address: "",
         city: "",
@@ -36,8 +37,8 @@ function Payment() {
         });
     };
 
-    const handlePlaceOrder = (event) => {
-
+    /*const handlePlaceOrder = (event) => {*/
+        const handlePlaceOrder = async (event) => {
         event.preventDefault();
 
         if (cartItems.length === 0) {
@@ -48,6 +49,7 @@ function Payment() {
 
         if (
             !customer.name ||
+            !customer.email ||
             !customer.phone ||
             !customer.address ||
             !customer.city ||
@@ -57,7 +59,55 @@ function Payment() {
             return;
         }
 
-        navigate("/order-confirmation");
+       /* navigate("/order-confirmation");*/
+
+        try {
+            const order = {
+                customerName: customer.name,
+                customerEmail: customer.email,
+                customerPhone: customer.phone,
+                address: customer.address,
+                city: customer.city,
+                pincode: customer.pincode,
+                paymentMethod: paymentMethod,
+                totalAmount: cartTotal,
+                orderItems: cartItems.map(item => ({
+                    productId: item.productId,
+                    productName: item.productName,
+                    price: Number(item.price),
+                    quantity: item.quantity,
+                    subTotal: Number(item.price) * item.quantity
+                }))
+            };
+
+            const response = await fetch("https://localhost:7067/api/Orders", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(order)
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to place order.");
+            }
+
+            const result = await response.json();
+
+            navigate("/order-confirmation", {
+                state: {
+                    orderId: result.orderId,
+                    customer: customer,
+                    paymentMethod: paymentMethod,
+                    cartItems: cartItems,
+                    totalAmount: cartTotal
+                }
+            });
+
+        } catch (error) {
+            console.error(error);
+            alert("Unable to place the order. Please try again.");
+        }/**/
     };
 
     return (
@@ -106,7 +156,21 @@ function Payment() {
                                 />
 
                             </div>
+                            <div className="form-group">
 
+                                <label>
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value={customer.email}
+                                    onChange={handleChange}
+                                    placeholder="Enter your email address"
+                                />
+
+                            </div>
 
                             <div className="form-group">
 

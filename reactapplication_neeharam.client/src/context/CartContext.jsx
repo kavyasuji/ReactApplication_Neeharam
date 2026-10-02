@@ -1,3 +1,4 @@
+
 /* eslint-disable react-refresh/only-export-components */
 
 import { createContext, useContext, useState } from "react";
@@ -15,13 +16,27 @@ export function CartProvider({ children }) {
     // ADD TO CART
     const addToCart = (product) => {
 
+        // Check if product is out of stock
+        if (product.stockQuantity <= 0) {
+            alert("This product is out of stock.");
+            return;
+        }
+
         setCartItems((currentItems) => {
 
             const existingItem = currentItems.find(
                 (item) => item.productId === product.productId
             );
 
+            // Product already exists in cart
             if (existingItem) {
+
+                // Do not allow quantity above available stock
+                if (existingItem.quantity >= product.stockQuantity) {
+                    alert("You cannot add more than the available stock.");
+                    return currentItems;
+                }
+
                 return currentItems.map((item) =>
                     item.productId === product.productId
                         ? {
@@ -32,6 +47,7 @@ export function CartProvider({ children }) {
                 );
             }
 
+            // Add new product
             return [
                 ...currentItems,
                 {
@@ -46,14 +62,23 @@ export function CartProvider({ children }) {
     const increaseQuantity = (productId) => {
 
         setCartItems((currentItems) =>
-            currentItems.map((item) =>
-                item.productId === productId
-                    ? {
-                        ...item,
-                        quantity: item.quantity + 1
-                    }
-                    : item
-            )
+            currentItems.map((item) => {
+
+                if (item.productId !== productId) {
+                    return item;
+                }
+
+                // Do not exceed available stock
+                if (item.quantity >= item.stockQuantity) {
+                    alert("You cannot add more than the available stock.");
+                    return item;
+                }
+
+                return {
+                    ...item,
+                    quantity: item.quantity + 1
+                };
+            })
         );
     };
 
@@ -84,6 +109,11 @@ export function CartProvider({ children }) {
         );
     };
 
+    // CLEAR CART
+    const clearCart = () => {
+        setCartItems([]);
+    };
+
     return (
         <CartContext.Provider
             value={{
@@ -91,14 +121,12 @@ export function CartProvider({ children }) {
                 addToCart,
                 increaseQuantity,
                 decreaseQuantity,
-                removeFromCart
+                removeFromCart,
+                clearCart
             }}
         >
             {children}
         </CartContext.Provider>
     );
 }
-
-
-
 
