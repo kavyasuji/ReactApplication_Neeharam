@@ -55,7 +55,64 @@
     margin-bottom: 40px;
 }
 
+/* =========================
+   ORDER ID
+   ========================= */
 
+.order-id-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 25px auto 30px;
+    padding: 12px 20px;
+    width: fit-content;
+    background: #f8eef1;
+    border: 1px solid #eadcdf;
+    border-radius: 6px;
+}
+
+    .order-id-section span {
+        font-size: 14px;
+        color: #9a8589;
+    }
+
+    .order-id-section strong {
+        font-size: 16px;
+        color: #704f57;
+    }
+
+/* =========================
+   CUSTOMER DETAILS
+   ========================= */
+
+.customer-details {
+    background: #ffffff;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    border: 1px solid #eadcdf;
+    border-radius: 8px;
+    text-align: left;
+}
+
+    .customer-details h2 {
+        font-family: Georgia, serif;
+        font-size: 24px;
+        font-weight: normal;
+        color: #704f57;
+        margin-bottom: 18px;
+    }
+
+    .customer-details p {
+        margin: 8px 0;
+        font-size: 14px;
+        color: #6b4f4f;
+        line-height: 1.6;
+    }
+
+    .customer-details strong {
+        color: #704f57;
+    }
 /* =========================
    ORDER SUMMARY
    ========================= */

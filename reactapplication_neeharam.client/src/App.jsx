@@ -1,11 +1,25 @@
 ﻿
 
-
 import { useEffect, useState } from "react";
 import { Routes, Route, Link } from "react-router-dom";
 import "./App.css";
 
-// Product Images
+
+
+// =========================
+// CATEGORY ICONS
+// =========================
+
+import necklaceIcon from "./Images/necklace_icon.jpg";
+import earringsIcon from "./Images/earing_icon.jpg";
+import banglesIcon from "./Images/bangle_icon.jpg";
+import bridalIcon from "./Images/bridal_icon.jpg";
+
+
+// =========================
+// PRODUCT IMAGES
+// =========================
+
 import necklaceImage from "./Images/necklace.jpg";
 import jhumkaImage from "./Images/jumka.jpg";
 import banglesImage from "./Images/bangles.jpg";
@@ -15,18 +29,32 @@ import stoneBraceletImage from "./Images/stone-bracelet.jpg";
 import layeredNecklaceImage from "./Images/layerd-necklace.jpg";
 import templeEarringsImage from "./Images/temple-earings.jpg";
 
+
+// =========================
+// PAGES
+// =========================
+
 import Products from "./pages/Products";
 import Cart from "./pages/Cart.jsx";
 import Payment from "./pages/Payment.jsx";
 import OrderConfirmation from "./pages/OrderConfirmation.jsx";
+import Contact from "./pages/Contact.jsx";
+import AdminOrders from "./pages/AdminOrders";
 
+
+// =========================
+// HOME PAGE
+// =========================
 
 function Home() {
 
     const [products, setProducts] = useState([]);
 
 
-    // Get product image
+    // =========================
+    // GET PRODUCT IMAGE
+    // =========================
+
     const getProductImage = (productId) => {
 
         switch (productId) {
@@ -61,7 +89,10 @@ function Home() {
     };
 
 
-    // Load products from API
+    // =========================
+    // LOAD PRODUCTS FROM API
+    // =========================
+
     useEffect(() => {
 
         fetch("https://localhost:7067/api/Products")
@@ -77,13 +108,16 @@ function Home() {
 
             .then(data => {
 
-                setProducts(data);
+                setProducts(data.products || []);
 
             })
 
             .catch(error => {
 
-                console.error("Error fetching products:", error);
+                console.error(
+                    "Error fetching products:",
+                    error
+                );
 
             });
 
@@ -116,23 +150,25 @@ function Home() {
                         Products
                     </Link>
 
-                    <a href="#categories">
+                    <Link to="/#categories">
                         Categories
-                    </a>
+                    </Link>
 
-                    <a href="#contact">
+                    <Link to="/contact">
                         Contact
-                    </a>
+                    </Link>
 
                 </div>
 
 
-                <button className="cart-button">
+                <Link
+                    to="/cart"
+                    className="cart-button"
+                >
                     🛒 Cart
-                </button>
+                </Link>
 
             </nav>
-
 
 
             {/* =========================
@@ -178,7 +214,6 @@ function Home() {
             </section>
 
 
-
             {/* =========================
                 CATEGORIES
             ========================= */}
@@ -196,62 +231,109 @@ function Home() {
                 <div className="category-container">
 
 
-                    <div className="category-card">
+                    {/* =========================
+                        NECKLACES
+                    ========================= */}
 
-                        <div>
-                            📿
+                    <Link
+                        to="/products?category=Necklace"
+                        className="category-card"
+                    >
+
+                        <div className="category-image">
+
+                            <img
+                                src={necklaceIcon}
+                                alt="Necklaces"
+                            />
+
                         </div>
 
                         <h3>
                             Necklaces
                         </h3>
 
-                    </div>
+                    </Link>
 
 
-                    <div className="category-card">
+                    {/* =========================
+                        EARRINGS
+                    ========================= */}
 
-                        <div>
-                            💍
+                    <Link
+                        to="/products?category=Earrings"
+                        className="category-card"
+                    >
+
+                        <div className="category-image">
+
+                            <img
+                                src={earringsIcon}
+                                alt="Earrings"
+                            />
+
                         </div>
 
                         <h3>
                             Earrings
                         </h3>
 
-                    </div>
+                    </Link>
 
 
-                    <div className="category-card">
+                    {/* =========================
+                        BANGLES
+                    ========================= */}
 
-                        <div>
-                            ✨
+                    <Link
+                        to="/products?category=Bangles"
+                        className="category-card"
+                    >
+
+                        <div className="category-image">
+
+                            <img
+                                src={banglesIcon}
+                                alt="Bangles"
+                            />
+
                         </div>
 
                         <h3>
                             Bangles
                         </h3>
 
-                    </div>
+                    </Link>
 
 
-                    <div className="category-card">
+                    {/* =========================
+                        BRIDAL
+                    ========================= */}
 
-                        <div>
-                            👑
+                    <Link
+                        to="/products?category=Bridal"
+                        className="category-card"
+                    >
+
+                        <div className="category-image">
+
+                            <img
+                                src={bridalIcon}
+                                alt="Bridal Jewellery"
+                            />
+
                         </div>
 
                         <h3>
                             Bridal
                         </h3>
 
-                    </div>
+                    </Link>
 
 
                 </div>
 
             </section>
-
 
 
             {/* =========================
@@ -284,20 +366,21 @@ function Home() {
                         >
 
 
-                            {/* Product Image */}
+                            {/* PRODUCT IMAGE */}
 
                             <div className="product-image">
 
                                 <img
-                                    src={getProductImage(product.productId)}
+                                    src={getProductImage(
+                                        product.productId
+                                    )}
                                     alt={product.productName}
                                 />
 
                             </div>
 
 
-
-                            {/* Product Details */}
+                            {/* PRODUCT DETAILS */}
 
                             <div className="product-info">
 
@@ -338,17 +421,17 @@ function Home() {
 
                     ))}
 
+
                 </div>
 
             </section>
-
 
 
             {/* =========================
                 FOOTER
             ========================= */}
 
-            <footer id="contact">
+            <footer>
 
                 <h2>
                     NEEHARAM
@@ -373,6 +456,9 @@ function Home() {
 }
 
 
+// =========================
+// APP ROUTES
+// =========================
 
 function App() {
 
@@ -380,7 +466,8 @@ function App() {
 
         <Routes>
 
-            {/* Home Page */}
+
+            {/* HOME */}
 
             <Route
                 path="/"
@@ -388,7 +475,7 @@ function App() {
             />
 
 
-            {/* Products Page */}
+            {/* PRODUCTS */}
 
             <Route
                 path="/products"
@@ -396,21 +483,42 @@ function App() {
             />
 
 
-            {/* Cart Page */}
+            {/* CART */}
 
             <Route
                 path="/cart"
                 element={<Cart />}
             />
 
+
+            {/* PAYMENT */}
+
             <Route
                 path="/payment"
                 element={<Payment />}
             />
 
+
+            {/* ORDER CONFIRMATION */}
+
             <Route
                 path="/order-confirmation"
                 element={<OrderConfirmation />}
+            />
+
+
+            {/* CONTACT */}
+
+            <Route
+                path="/contact"
+                element={<Contact />}
+            />
+
+
+            {/* ADMIN ORDERS */}
+            <Route
+                path="/admin/orders"
+                element={<AdminOrders />}
             />
 
         </Routes>
