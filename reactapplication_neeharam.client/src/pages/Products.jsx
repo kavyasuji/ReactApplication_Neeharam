@@ -2,7 +2,7 @@
 
 
 import { useEffect, useState } from "react";
-import "./Products.css";
+import "./products.css";
 
 import { useCart } from "../context/CartContext.jsx";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -730,7 +730,7 @@ export default Products;
 */
 
 import { useEffect, useState } from "react";
-import "./Products.css";
+import "./products.css";
 
 import { useCart } from "../context/CartContext.jsx";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
